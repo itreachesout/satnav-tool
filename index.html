@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPS satellites overhead</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>GPS satellites overhead</h1>
+
+      <form id="controls">
+        <fieldset>
+          <legend>Location</legend>
+          <label>Latitude (°)
+            <input id="latitude" type="number" min="-90" max="90" step="any" placeholder="51.4779" required />
+          </label>
+          <label>Longitude (°, east positive)
+            <input id="longitude" type="number" min="-180" max="180" step="any" placeholder="-0.0015" required />
+          </label>
+          <label>Altitude (m)
+            <input id="altitude" type="number" min="-500" max="100000" step="any" value="0" required />
+          </label>
+          <button id="locate" type="button">Use my location</button>
+        </fieldset>
+        <fieldset>
+          <legend>Time</legend>
+          <label class="inline"><input type="radio" name="mode" value="live" checked /> Live</label>
+          <label class="inline"><input type="radio" name="mode" value="chosen" /> Choose</label>
+          <label>Date and time (local)
+            <input id="time" type="datetime-local" step="1" disabled />
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Sky</legend>
+          <label>Elevation mask (°)
+            <input id="mask" type="number" min="0" max="89" step="any" value="10" required />
+          </label>
+        </fieldset>
+      </form>
+
+      <p id="message" role="status"></p>
+      <ul id="warnings"></ul>
+
+      <div id="results" hidden>
+        <p id="when"></p>
+        <dl id="dop"></dl>
+        <p id="dop-note"></p>
+        <div class="columns">
+          <section>
+            <h2>Sky plot</h2>
+            <div id="skyplot"></div>
+          </section>
+          <section>
+            <h2 id="table-title">Satellites</h2>
+            <div class="scroll">
+              <table aria-labelledby="table-title">
+                <thead>
+                  <tr>
+                    <th scope="col">PRN</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Azimuth</th>
+                    <th scope="col">Elevation</th>
+                    <th scope="col">Range (km)</th>
+                    <th scope="col">In DOP</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <p id="data-age"></p>
+        <p>
+          Orbital elements from <a href="https://celestrak.org">CelesTrak</a>. Your location stays in this browser.
+          Predictions assume a clear sky and that every listed satellite is healthy.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
